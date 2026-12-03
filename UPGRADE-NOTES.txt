@@ -1,0 +1,28 @@
+STUDENT ATTENDANCE SYSTEM - UPGRADE NOTES
+
+Changes included:
+- Login screen with session login/logout.
+- Role-based navigation: ADMIN and FACULTY.
+- Multiple administrator accounts supported.
+- Individual faculty accounts supported.
+- Admin-only student registration and account management.
+- Admin can create ADMIN or FACULTY users and enable/disable accounts.
+- Passwords stored using salted PBKDF2-HMAC-SHA256 hashes.
+- Attendance report export to Excel (.xlsx) and PDF.
+- Basic modern blue/white styling.
+
+FIRST-RUN DEMO ADMIN ACCOUNTS (change these passwords after login):
+admin / Admin@12345
+superadmin / Admin@12345
+
+Sign in at http://localhost:8082/login
+Admin can create individual faculty accounts at Manage Accounts.
+Faculty can view dashboard, mark attendance, and view/export reports.
+Admin can additionally register students and manage accounts.
+
+DATA SAFETY:
+The existing H2 database files under ./data are retained in this project archive.
+Keep a separate backup of your original data folder before running migrations.
+
+BUILD NOTE:
+This project declares Java 25 and Spring Boot 4.1.3 / Vaadin 25. Use a matching JDK 25 installation when running it locally.

@@ -1,0 +1,6 @@
+:root { --lumo-primary-color: #1d4ed8; --lumo-primary-text-color: #1d4ed8; --lumo-border-radius-l: 14px; }
+body { background:#f4f7fb; }
+vaadin-app-layout { background:#f4f7fb; }
+vaadin-side-nav { padding:8px; }
+vaadin-grid { border-radius:14px; box-shadow:0 5px 22px rgba(15,23,42,.06); }
+h1 { color:#102a56; font-weight:750; letter-spacing:-.02em; }
