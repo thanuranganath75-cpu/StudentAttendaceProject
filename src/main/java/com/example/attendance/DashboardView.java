@@ -68,9 +68,6 @@ public class DashboardView extends VerticalLayout implements BeforeEnterObserver
                 cards.getChildren().toArray(Component[]::new)
         );
 
-        // Corrected FlexWrap reference
-        cards.setFlexWrap(FlexComponent.FlexWrap.WRAP);
-
         H2 chartTitle = new H2("Today's attendance overview");
 
         Div barTrack = new Div();
