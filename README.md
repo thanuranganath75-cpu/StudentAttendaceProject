@@ -1,82 +1,134 @@
-# Student Attendance Management System
+Student Attendance Management System
 
-A Java 21, Spring Boot and Vaadin web application for administrators, faculty and students.
+A Java-based web application designed to simplify and manage student attendance digitally. The system provides role-based access for administrators, faculty members and students, with subject-wise attendance management.
 
-## Implemented roles and features
+About the Project
 
-### Administrator
-- Creates faculty and additional administrator logins in **Manage Accounts**.
-- Registers students and creates each student's login username and initial password in **Student Registration**.
-- Creates subjects and assigns each subject to a faculty username in **Manage Subjects**.
-- Creates class periods in **Timetable** (day, subject, start/end time and room).
+The Student Attendance Management System is a web application developed to reduce manual attendance work and make attendance records easier to manage.
 
-### Faculty
-- Sees only subjects assigned to their faculty username.
-- Can mark attendance only for students matching that subject's branch and semester.
-- Attendance is stored by **student + subject + date**, so a student can have separate attendance for multiple subjects on the same day.
-- Attendance marking is checked against the subject's timetable. The configured window is the first 10 minutes after the scheduled class start time.
+Administrators can manage students, faculty members and subjects. Faculty members can manage attendance for their assigned subjects, while students can view their own attendance records.
 
-### Student
-- Cannot mark or edit attendance.
-- Sees only their own attendance records and subject-wise attendance percentages.
-- Sees timetable entries matching their registered branch and semester.
+The project is built using Java, Spring Boot and Vaadin, with database support for storing application data.
 
-## First administrator account
+Key Features
 
-For security, the application does **not** create a public default administrator account or ship with a known password. Set these environment variables **before the first application start**:
+- Role-Based Login: Separate access for administrators, faculty members and students.
+- Student Management: Register and manage student information.
+- Faculty Management: Manage faculty accounts and subject assignments.
+- Subject-Wise Attendance: Organize attendance records separately for each subject.
+- Faculty Attendance Access: Faculty members can manage attendance for their assigned subjects.
+- Student Attendance View: Students can view their attendance records and subject-wise attendance percentage.
+- Timetable Management: Manage and view class schedules.
+- Attendance Reports: View attendance records and generate reports.
+- Database Integration: Store student, faculty, subject and attendance information.
 
-- `APP_ADMIN_USERNAME` — administrator username (for example `admin`)
-- `APP_ADMIN_PASSWORD` — a unique password of at least 12 characters
+Technologies Used
 
-The account is created once if it does not already exist. Keep these values private. Do not commit real passwords, database credentials or `.env` files to GitHub.
+Technology| Purpose
+Java| Core programming language
+Spring Boot| Backend application framework
+Vaadin Flow| Web user interface
+PostgreSQL| Database for hosted environments
+H2 Database| Local development database
+Maven| Project build and dependency management
+Git and GitHub| Version control and source code management
+Visual Studio Code| Development environment
 
-For a local Windows PowerShell session, set them before starting the app:
+Application Roles
 
-```powershell
-$env:APP_ADMIN_USERNAME="admin"
-$env:APP_ADMIN_PASSWORD="Choose-A-Unique-Long-Password"
+1. Administrator
+
+- Manage student accounts.
+- Manage faculty accounts.
+- Manage subjects.
+- Assign faculty members to subjects.
+- Manage the timetable.
+- View attendance information.
+
+2. Faculty
+
+- Log in using faculty credentials.
+- Access assigned subjects.
+- Mark and manage attendance for assigned subjects.
+- View attendance records.
+
+3. Student
+
+- Log in using student credentials.
+- View personal attendance records.
+- Check subject-wise attendance percentage.
+- View the timetable.
+
+Getting Started
+
+Follow these steps to run the project on your computer.
+
+Prerequisites
+
+Install the following:
+
+- Java Development Kit (JDK)
+- Visual Studio Code
+- Git
+- Maven (optional if using the included Maven Wrapper)
+
+Installation
+
+1. Clone the repository
+
+git clone https://github.com/thanuranganath75-cpu/StudentAttendanceProject.git
+
+2. Open the project folder
+
+cd StudentAttendanceProject
+
+3. Run the application on Windows
+
 .\mvnw.cmd spring-boot:run
-```
 
-## Run locally in VS Code
+4. Open the application
 
-Requirements: JDK 21 and an internet connection for Maven to download dependencies on the first build.
+Open your browser and visit:
 
-1. Open this project folder (the folder containing `pom.xml`) in VS Code.
-2. Open **Terminal → New Terminal**.
-3. Set the two administrator environment variables as shown above.
-4. Run `mvnw.cmd spring-boot:run` in Command Prompt (or `./mvnw spring-boot:run` in Git Bash).
-5. Open `http://localhost:8082` in a browser.
+http://localhost:8082
 
-The default local database is a file-based H2 database under `data/`. It is intended for local development, not for multiple hosted application instances.
+The application will run locally if the database configuration and application startup are successful.
 
-## Deploy publicly with PostgreSQL
+Database Configuration
 
-GitHub stores the source code; it does not run this Spring Boot application. Deploy the application using a Docker-capable host (for example Render) and attach a persistent PostgreSQL database.
+The project supports:
 
-Configure these environment variables in the hosting dashboard:
+- H2 Database: For local development.
+- PostgreSQL: For hosted or production environments.
 
-- `APP_ADMIN_USERNAME`
-- `APP_ADMIN_PASSWORD` (12+ characters, unique)
-- `SPRING_DATASOURCE_URL` (JDBC PostgreSQL URL, starting with `jdbc:postgresql://`)
-- `SPRING_DATASOURCE_DRIVER` = `org.postgresql.Driver`
-- `SPRING_DATASOURCE_USERNAME`
-- `SPRING_DATASOURCE_PASSWORD`
+Project Objective
 
-The hosting platform supplies `PORT`; the application listens on it. Never use the local H2 database for a public multi-user deployment. Create the PostgreSQL database and configure its credentials before first deployment. After deployment, test administrator, faculty and student accounts separately.
+The main objective of this project is to provide a centralized digital attendance management system that:
 
-## Important deployment and security notes
+- Reduces manual attendance recording.
+- Improves attendance record organization.
+- Provides subject-wise attendance tracking.
+- Supports different user roles.
+- Makes attendance information easier to access.
 
-- Use HTTPS through the hosting provider.
-- Use a unique administrator password and rotate temporary faculty/student passwords after distributing them.
-- Back up the PostgreSQL database.
-- The timetable check uses the server's local timezone. Configure the host timezone to the institution's timezone before using attendance windows.
-- This project uses `spring.jpa.hibernate.ddl-auto=update` for starter-project convenience. For a production institution, add versioned database migrations and review access/security requirements before real student data is entered.
-- Existing attendance data created by the older version did not include a subject. The new schema is subject-specific. Start with a fresh database for the upgraded version or plan a reviewed data migration; do not point this version at the old database and assume historical records will be converted automatically.
+Future Enhancements
 
-## Repository contents
+- Email notifications for attendance updates.
+- Advanced attendance analytics and dashboards.
+- Improved report generation.
+- Attendance trend visualization.
+- Additional security and account management features.
 
-- `src/main/java/com/example/attendance/` — Java entities, repositories, services and Vaadin views
-- `src/main/resources/application.properties` — database and server configuration
-- `Dockerfile` — container build for hosting
-- `.env.example` — names of environment settings (contains placeholders only)
+Repository
+
+GitHub: https://github.com/thanuranganath75-cpu/StudentAttendanceProject
+
+Author
+
+Thanushree N R
+
+Artificial Intelligence and Data Science Engineering Student
+
+License
+
+This project is developed for educational and academic purposes.
